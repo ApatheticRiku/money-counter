@@ -1,0 +1,808 @@
+/* ================================================================
+   Money Counter — chalk-on-LCD styling
+   Inspired by a kid's drawing tablet: imperfect, wobbly, neon chalk
+   ================================================================ */
+
+:root {
+  --bg: #0a0d0f;
+  --lcd: #11161a;
+  --lcd-2: #161c22;
+  --bezel: #2ad36b; /* tablet green */
+  --bezel-dark: #1ea957;
+  --bezel-glow: #4af08a;
+
+  --chalk-green: #6cf07a;
+  --chalk-green-2: #4acf6a;
+  --chalk-yellow: #f5e16b;
+  --chalk-orange: #f08a3e;
+  --chalk-red: #ff6a4a;
+  --chalk-pink: #ff8fb3;
+  --chalk-blue: #7ac6ff;
+
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.45);
+  --ink: rgba(255, 255, 255, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(1200px 800px at 30% -10%, #131a20 0%, #0a0d0f 60%) fixed;
+  color: var(--ink);
+  font-family: "Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 48px;
+}
+
+/* ------- TABLET FRAME ------- */
+.tablet {
+  position: relative;
+  width: min(1180px, 100%);
+  background: linear-gradient(180deg, #34df76 0%, var(--bezel) 35%, var(--bezel-dark) 100%);
+  border-radius: 36px;
+  padding: 18px 18px 22px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.6),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+    0 0 0 2px rgba(255, 255, 255, 0.06);
+}
+
+.tablet-bezel {
+  position: relative;
+  background: linear-gradient(180deg, #1c1f22 0%, #0c1013 100%);
+  border-radius: 24px;
+  padding: 6px;
+  box-shadow:
+    inset 0 0 0 2px #0a0c0e,
+    inset 0 0 30px rgba(0, 0, 0, 0.7);
+}
+
+.tablet-screen {
+  position: relative;
+  background:
+    radial-gradient(900px 500px at 20% 0%, rgba(74, 240, 138, 0.05) 0%, transparent 60%),
+    radial-gradient(800px 500px at 100% 100%, rgba(245, 225, 107, 0.04) 0%, transparent 60%),
+    linear-gradient(180deg, var(--lcd) 0%, var(--lcd-2) 100%);
+  border-radius: 18px;
+  min-height: 720px; /* locked to the screenshot's max-height state, but allows growth for expanded vibecode */
+  overflow: visible;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6);
+}
+
+/* gentle LCD scanline texture */
+.tablet-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.015) 0,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.tablet-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, transparent 30%, transparent 70%, rgba(0, 0, 0, 0.2) 100%);
+  pointer-events: none;
+}
+
+/* decorative home button on the right bezel */
+.tablet-button {
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 60px;
+  background: linear-gradient(180deg, #2ad36b, #1ea957);
+  border-radius: 0 6px 6px 0;
+  box-shadow: 0 0 8px rgba(74, 240, 138, 0.4);
+}
+
+/* decorative stylus on the left bezel — looks like a real pen clipped to the tablet */
+.tablet-pen {
+  position: absolute;
+  left: -2px;
+  top: 158px; /* fixed (was 22% of 720px) so the pen doesn't move when vibecode expands */
+  width: 32px;
+  height: 380px;
+  transform: rotate(-12deg);
+  transform-origin: top center;
+  z-index: 2;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+}
+.tablet-pen .pen-body {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  width: 18px;
+  height: 290px;
+  background: linear-gradient(180deg, #34df76 0%, #2ad36b 35%, #1ea957 75%, #178a45 100%);
+  border-radius: 9px 9px 3px 3px;
+  box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.28), inset 2px 0 0 rgba(255, 255, 255, 0.22);
+}
+.tablet-pen .pen-clip {
+  position: absolute;
+  left: 0;
+  top: 40px;
+  width: 32px;
+  height: 50px;
+  background: linear-gradient(180deg, #4af08a 0%, #2ad36b 60%, #1ea957 100%);
+  border-radius: 6px 6px 3px 3px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+.tablet-pen .pen-clip::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  width: 5px;
+  height: 34px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
+  border-radius: 2px;
+}
+.tablet-pen .pen-tip {
+  position: absolute;
+  left: 9px;
+  top: 290px;
+  width: 16px;
+  height: 46px;
+  background: linear-gradient(180deg, #178a45 0%, #0c4d27 60%, #062414 100%);
+  border-radius: 3px 3px 10px 10px;
+  box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.3);
+}
+.tablet-pen .pen-nib {
+  position: absolute;
+  left: 11px;
+  top: 330px;
+  width: 12px;
+  height: 28px;
+  background: linear-gradient(180deg, #1a1a1a 0%, #050505 100%);
+  border-radius: 2px 2px 8px 8px;
+}
+.tablet-pen .pen-band {
+  position: absolute;
+  left: 6px;
+  top: 32px;
+  width: 22px;
+  height: 5px;
+  background: linear-gradient(180deg, #4af08a 0%, #1ea957 100%);
+  border-radius: 2px;
+  opacity: 0.6;
+}
+
+/* ------- BOARD LAYOUT ------- */
+.board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: auto auto auto auto;
+  gap: 18px 22px;
+  padding: 26px 28px 30px;
+  min-height: 100%;
+}
+
+.total-card {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  padding: 50px 60px 30px;
+  min-height: 220px;
+}
+
+.history-card {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 14px 18px 18px;
+  border-radius: 16px;
+}
+
+.divider {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  height: 18px;
+  color: var(--chalk-green);
+  opacity: 0.7;
+}
+.divider path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.input-row {
+  grid-column: 1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 48px 4px 4px; /* extra top padding so the input sits well below the pen tip */
+  flex-wrap: wrap;
+}
+
+.toolbar {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: flex-end;
+  align-content: flex-start;
+  padding-top: 12px;
+}
+
+.vibecode {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin-top: 6px;
+  border-top: 1px dashed rgba(108, 240, 122, 0.18);
+  padding-top: 12px;
+}
+
+/* ------- CHALK TEXT ------- */
+.chalk {
+  font-family: "Caveat", "Patrick Hand", "Comic Sans MS", cursive;
+  font-weight: 700;
+  color: var(--chalk-green);
+  text-shadow:
+    0 0 6px rgba(108, 240, 122, 0.45),
+    0 0 18px rgba(108, 240, 122, 0.18);
+  letter-spacing: 0.5px;
+  -webkit-text-stroke: 0.5px rgba(108, 240, 122, 0.25);
+}
+
+.dollar {
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--chalk-yellow);
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+/* ------- TOTAL ------- */
+.total-card .total-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 110px;
+  padding-right: 20px; /* room for glow on the right edge */
+}
+
+.total-amount {
+  font-size: clamp(3.4rem, 9vw, 6rem);
+  line-height: 1;
+  color: var(--chalk-green);
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 8px rgba(108, 240, 122, 0.6),
+    0 0 22px rgba(108, 240, 122, 0.22);
+  transition: color 0.4s ease;
+  /* tiny wobble */
+  transform: rotate(-0.6deg);
+  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  /* leave room so the glow isn't clipped on any side */
+  padding: 10px 24px 14px 4px;
+  margin: -10px -24px -14px -4px;
+}
+
+/* color-shift on value */
+.total-amount.is-positive {
+  color: var(--chalk-green);
+}
+.total-amount.is-zero {
+  color: var(--chalk-yellow);
+}
+.total-amount.is-negative {
+  color: var(--chalk-red);
+}
+
+.total-label {
+  margin: 8px 0 0 6px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.15rem;
+  color: var(--chalk-yellow);
+  opacity: 0.85;
+  letter-spacing: 1px;
+  text-shadow: 0 0 6px rgba(245, 225, 107, 0.35);
+  transform: rotate(-1.2deg);
+  display: inline-block;
+}
+
+/* wobbly rounded rectangle around the total */
+.total-bracket {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  color: var(--chalk-orange);
+  filter: drop-shadow(0 0 6px rgba(240, 138, 62, 0.4));
+  transform: rotate(0.4deg);
+}
+.total-bracket path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+/* ------- HISTORY ------- */
+.history-card {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1.5px dashed rgba(108, 240, 122, 0.18);
+  border-radius: 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 360px; /* locked so the card stays at max height, even when empty */
+  align-self: stretch;
+}
+
+.history-title {
+  font-size: 1.5rem;
+  margin: 0 0 8px;
+  color: var(--chalk-yellow);
+  text-shadow: 0 0 6px rgba(245, 225, 107, 0.4);
+  transform: rotate(-1deg);
+  display: inline-block;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(108, 240, 122, 0.3) transparent;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+.history-list::-webkit-scrollbar-thumb {
+  background: rgba(108, 240, 122, 0.3);
+  border-radius: 3px;
+}
+
+.history-empty {
+  color: var(--chalk-yellow);
+  opacity: 0.5;
+  font-size: 1.05rem;
+  margin: 0;
+  transform: rotate(-1.5deg);
+  flex: 1; /* keep the card at its max height when the list is empty */
+  display: flex;
+  align-items: flex-start;
+}
+.history-empty[hidden] {
+  display: none; /* restore the default hidden behavior so the list can fill the card */
+}
+
+.entry {
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  transform: rotate(var(--rot, 0deg));
+  transition: background 0.2s ease, transform 0.2s ease;
+  animation: pop 0.35s ease;
+}
+.entry:hover {
+  background: rgba(255, 255, 255, 0.04);
+  transform: rotate(0deg) scale(1.02);
+}
+.entry .sign {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.entry .amount {
+  font-variant-numeric: tabular-nums;
+}
+.entry.is-add {
+  color: var(--chalk-green);
+  text-shadow: 0 0 6px rgba(108, 240, 122, 0.4);
+}
+.entry.is-sub {
+  color: var(--chalk-red);
+  text-shadow: 0 0 6px rgba(255, 106, 74, 0.4);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateX(8px) rotate(var(--rot, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(var(--rot, 0deg));
+  }
+}
+
+/* ------- INPUT ------- */
+.input-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 8px;
+  border-bottom: 2px solid rgba(108, 240, 122, 0.35);
+  flex: 1 1 220px;
+  min-width: 180px;
+  max-width: 360px;
+}
+.input-wrap .dollar {
+  font-size: 2.4rem;
+  color: var(--chalk-yellow);
+}
+
+.amount-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 2.4rem;
+  color: var(--chalk-green);
+  text-shadow: 0 0 6px rgba(108, 240, 122, 0.45);
+  width: 100%;
+  padding: 4px 0;
+  letter-spacing: 1px;
+}
+.amount-input::placeholder {
+  color: rgba(108, 240, 122, 0.35);
+  text-shadow: none;
+}
+
+/* ------- TOGGLE (+ / −) ------- */
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1.5px dashed rgba(108, 240, 122, 0.4);
+  border-radius: 14px;
+  padding: 4px;
+  isolation: isolate;
+  transform: rotate(-1deg);
+}
+.toggle input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.toggle-option {
+  position: relative;
+  z-index: 2;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 1.8rem;
+  padding: 4px 16px;
+  cursor: pointer;
+  color: rgba(108, 240, 122, 0.55);
+  user-select: none;
+  transition: color 0.2s ease;
+}
+.toggle input[type="radio"]:checked + .toggle-option {
+  color: #0a0d0f;
+}
+.toggle .toggle-knob {
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  background: linear-gradient(180deg, var(--chalk-green) 0%, var(--chalk-green-2) 100%);
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(108, 240, 122, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.25s cubic-bezier(0.5, 1.6, 0.5, 1);
+}
+.toggle:has(#sign-sub:checked) .toggle-knob {
+  transform: translateX(100%);
+  background: linear-gradient(180deg, var(--chalk-red) 0%, #d44934 100%);
+  box-shadow: 0 0 12px rgba(255, 106, 74, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.toggle:has(#sign-sub:checked) #sign-sub {
+  color: #0a0d0f;
+}
+.toggle:has(#sign-sub:checked) #sign-add {
+  color: rgba(108, 240, 122, 0.55);
+}
+
+/* ------- SUBMIT BUTTON (wobbly chalk pill) ------- */
+.submit-btn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 10px 28px 14px;
+  cursor: pointer;
+  font-family: "Caveat", cursive;
+  color: #0a0d0f;
+  transform: rotate(-1.2deg);
+  transition: transform 0.15s ease;
+}
+.submit-btn:hover {
+  transform: rotate(-1.2deg) scale(1.05);
+}
+.submit-btn:active {
+  transform: rotate(-1.2deg) scale(0.96);
+}
+.submit-btn:focus-visible {
+  outline: 2px dashed var(--chalk-yellow);
+  outline-offset: 4px;
+}
+.submit-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--chalk-yellow);
+  filter: drop-shadow(0 0 8px rgba(245, 225, 107, 0.55));
+}
+.submit-shape path {
+  fill: currentColor;
+  stroke: rgba(0, 0, 0, 0.2);
+  stroke-width: 1;
+}
+.submit-label {
+  position: relative;
+  z-index: 1;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ------- TOOLBAR (Save / Load / Clear) ------- */
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px dashed rgba(108, 240, 122, 0.35);
+  border-radius: 12px;
+  color: var(--chalk-green);
+  font-family: "Caveat", cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  transform: rotate(-0.6deg);
+}
+.tool-btn:nth-child(2) {
+  transform: rotate(0.4deg);
+}
+.tool-btn:nth-child(3) {
+  transform: rotate(-0.2deg);
+}
+.tool-btn:hover {
+  background: rgba(108, 240, 122, 0.08);
+  transform: rotate(0deg) scale(1.04);
+}
+.tool-btn:focus-visible {
+  outline: 2px dashed var(--chalk-yellow);
+  outline-offset: 2px;
+}
+.tool-btn .tool-emoji {
+  font-size: 1.1rem;
+  filter: saturate(1.1);
+}
+.tool-btn-danger {
+  color: var(--chalk-red);
+  border-color: rgba(255, 106, 74, 0.4);
+}
+.tool-btn-danger:hover {
+  background: rgba(255, 106, 74, 0.08);
+}
+
+/* ------- VIBECODE ------- */
+.vibecode {
+  text-align: right;
+}
+.vc-toggle {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.vc-pill {
+  display: inline-block;
+  font-family: "Caveat", cursive;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--chalk-pink);
+  text-shadow: 0 0 6px rgba(255, 143, 179, 0.4);
+  border: 1.5px dashed rgba(255, 143, 179, 0.5);
+  border-radius: 999px;
+  padding: 2px 14px;
+  transform: rotate(-1deg);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.vc-toggle:hover .vc-pill {
+  transform: rotate(0deg) scale(1.04);
+  background: rgba(255, 143, 179, 0.05);
+}
+.vc-body {
+  margin-top: 10px;
+  text-align: left;
+  font-family: "Patrick Hand", cursive;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(108, 240, 122, 0.2);
+  border-radius: 12px;
+  padding: 12px 14px 22px; /* extra bottom padding so the tagline isn't clipped */
+  overflow: visible;
+}
+.vc-line {
+  margin: 0 0 6px;
+}
+.vc-line code {
+  font-family: "Architects Daughter", "Courier New", monospace;
+  font-size: 0.9rem;
+  color: var(--chalk-blue);
+  background: rgba(122, 198, 255, 0.08);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+.vc-quote {
+  margin: 6px 0 8px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--chalk-orange);
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+  font-size: 0.9rem;
+  background: rgba(240, 138, 62, 0.05);
+  border-radius: 0 8px 8px 0;
+}
+.vc-tagline {
+  margin: 4px 0 0;
+  text-align: right;
+  color: var(--chalk-green);
+  font-family: "Caveat", cursive;
+  font-size: 1.1rem;
+  text-shadow: 0 0 6px rgba(108, 240, 122, 0.4);
+}
+
+/* ------- TOAST ------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(20, 28, 32, 0.95);
+  color: var(--chalk-green);
+  font-family: "Caveat", cursive;
+  font-size: 1.2rem;
+  padding: 8px 18px;
+  border: 1.5px dashed rgba(108, 240, 122, 0.5);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 100;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.is-error {
+  color: var(--chalk-red);
+  border-color: rgba(255, 106, 74, 0.5);
+}
+
+/* ------- RESPONSIVE ------- */
+@media (max-width: 720px) {
+  .tablet {
+    border-radius: 26px;
+    padding: 12px;
+  }
+  .board {
+    grid-template-columns: 1fr;
+    padding: 20px 18px 24px;
+    gap: 14px;
+  }
+  .total-card,
+  .input-row,
+  .divider,
+  .vibecode {
+    grid-column: 1;
+  }
+  .history-card {
+    grid-column: 1;
+    grid-row: 2;
+    order: 3;
+  }
+  .input-row {
+    grid-row: 3;
+    order: 4;
+  }
+  .toolbar {
+    grid-column: 1;
+    grid-row: 4;
+    justify-content: flex-start;
+    order: 5;
+  }
+  .divider {
+    grid-row: 5;
+    order: 6;
+  }
+  .vibecode {
+    grid-row: 6;
+    order: 7;
+  }
+  .total-card {
+    order: 1;
+  }
+  .tablet-pen {
+    display: none;
+  }
+  .history-list {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dollar {
+    font-size: 2.6rem;
+  }
+  .amount-input {
+    font-size: 2rem;
+  }
+  .toggle-option {
+    font-size: 1.5rem;
+    padding: 4px 12px;
+  }
+  .submit-label {
+    font-size: 1.4rem;
+  }
+}
+
+/* ------- ACCESSIBILITY: respect reduced motion ------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

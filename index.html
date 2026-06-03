@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Money Counter 💰</title>
+    <meta name="description" content="A kid-friendly money counter — add and subtract dollar amounts and watch your total grow." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Architects+Daughter&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="tablet">
+      <div class="tablet-bezel">
+        <div class="tablet-screen">
+          <main class="board" id="board">
+            <!-- TOP-LEFT: TOTAL -->
+            <section class="total-card" aria-label="Total">
+              <svg class="total-bracket" viewBox="0 0 220 130" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M16 14 C 18 8, 26 6, 34 7 L 200 9 C 210 9, 215 14, 214 24 L 212 110 C 213 118, 207 122, 198 121 L 24 119 C 16 120, 10 115, 11 106 L 14 22 C 14 18, 14 16, 16 14 Z" />
+              </svg>
+              <div class="total-row">
+                <span class="total-amount chalk" id="total-amount" aria-live="polite">$0.00</span>
+              </div>
+              <p class="total-label chalk">My Money</p>
+            </section>
+
+            <!-- HISTORY -->
+            <aside class="history-card" aria-label="History">
+              <h2 class="history-title chalk">History</h2>
+              <ul class="history-list" id="history-list" aria-live="polite">
+                <!-- entries injected by JS -->
+              </ul>
+              <p class="history-empty chalk" id="history-empty">no money yet…</p>
+            </aside>
+
+            <!-- DIVIDER -->
+            <svg class="divider" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M6 11 C 60 6, 120 16, 180 10 S 300 6, 360 12 S 480 16, 594 9" />
+            </svg>
+
+            <!-- INPUT ROW -->
+            <section class="input-row" aria-label="Add or subtract money">
+              <label class="input-wrap" for="amount">
+                <span class="dollar chalk" aria-hidden="true">$</span>
+                <input
+                  id="amount"
+                  class="amount-input chalk"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="0.00"
+                  aria-label="Amount in dollars"
+                />
+              </label>
+
+              <div class="toggle" role="radiogroup" aria-label="Add or subtract">
+                <input type="radio" name="sign" id="sign-add" value="+" checked />
+                <label for="sign-add" class="toggle-option chalk">+</label>
+                <input type="radio" name="sign" id="sign-sub" value="-" />
+                <label for="sign-sub" class="toggle-option chalk">−</label>
+                <span class="toggle-knob" aria-hidden="true"></span>
+              </div>
+
+              <button id="submit" class="submit-btn chalk" type="button" aria-label="Submit transaction">
+                <svg viewBox="0 0 80 50" preserveAspectRatio="none" class="submit-shape" aria-hidden="true">
+                  <path d="M6 12 C 18 4, 40 4, 60 8 C 70 10, 76 18, 74 26 C 72 36, 56 44, 36 44 C 18 44, 6 38, 5 28 C 4 22, 4 16, 6 12 Z" />
+                </svg>
+                <span class="submit-label">Go!</span>
+              </button>
+            </section>
+
+            <!-- TOOLBAR -->
+            <section class="toolbar" aria-label="Save and load">
+              <button id="save-btn" class="tool-btn chalk" type="button" title="Download a save file">
+                <span class="tool-emoji" aria-hidden="true">⬇️</span>
+                <span>Save</span>
+              </button>
+              <button id="load-btn" class="tool-btn chalk" type="button" title="Load a save file">
+                <span class="tool-emoji" aria-hidden="true">⬆️</span>
+                <span>Load</span>
+              </button>
+              <button id="clear-btn" class="tool-btn tool-btn-danger chalk" type="button" title="Clear everything">
+                <span class="tool-emoji" aria-hidden="true">🧽</span>
+                <span>Clear</span>
+              </button>
+              <input id="file-input" type="file" accept="application/json,.json" hidden />
+            </section>
+
+            <!-- VIBECODE -->
+            <section class="vibecode chalk" id="vibecode" aria-label="About this app">
+              <button class="vc-toggle" id="vc-toggle" type="button" aria-expanded="false" aria-controls="vc-body">
+                <span class="vc-pill">vibecoded ✨</span>
+              </button>
+              <div class="vc-body" id="vc-body" hidden>
+                <p class="vc-line">
+                  <strong>Built by a human &amp; an LLM.</strong>
+                  Model: <code>minimax-m3:cloud</code> · Platform: <code>Ollama Cloud</code> · Stack: <code>HTML</code>, <code>CSS</code>, and <code>JavaScript</code>.
+                </p>
+                <p class="vc-line"><em>Original prompt:</em></p>
+                <blockquote class="vc-quote">
+                  Create a simple web app that is designed to be hosted on GitHub Pages. This web app was my 7-year-old's idea, and is for a "Money Counter". The app will allow users to add and remove US Dollar amounts from a total. There is a large total section in the top-left, a dollar amount input section in the middle-left, and a history section along the right side of the app. There will be a toggle to the right of the input for + or - to add or remove the entered amount. There will be a button to the right of the toggle to submit the transaction. I am attaching a photo of the app design drawn on my son's drawing tablet. Use the drawing tablet itself as the design inspiration, with imperfect lines, color-shifting elements, and a dark background. Stick as close to the original design as possible, and make sure the design is kid-friendly. Keep number input simple with no "quick-add" amounts. I also want the ability to upload and download files to the app for persistence and to allow users to retain their history/total between sessions. This is a playground app, so make sure to include the add-vibecode-details tool.
+                </blockquote>
+                <p class="vc-tagline">— a tiny drawing-tablet piggy bank, made with love. 🐷💚</p>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+      <div class="tablet-button" aria-hidden="true"></div>
+      <div class="tablet-pen" aria-hidden="true">
+        <span class="pen-clip"></span>
+        <span class="pen-body"></span>
+        <span class="pen-band"></span>
+        <span class="pen-tip"></span>
+        <span class="pen-nib"></span>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
